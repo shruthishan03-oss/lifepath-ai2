@@ -1,0 +1,64 @@
+import { motion } from 'framer-motion'
+
+function CircleProgress({ value = 0 }) {
+  const pct = Math.max(0, Math.min(100, value))
+  const r = 28
+  const c = 2 * Math.PI * r
+  const dash = (pct / 100) * c
+  return (
+    <svg width="68" height="68" viewBox="0 0 72 72">
+      <g transform="translate(36,36)">
+        <circle r={r} fill="transparent" stroke="rgba(255,255,255,0.06)" strokeWidth="8" />
+        <circle r={r} fill="transparent" stroke="url(#g)" strokeWidth="8" strokeDasharray={`${dash} ${c - dash}`} strokeLinecap="round" transform="rotate(-90)" />
+      </g>
+      <defs>
+        <linearGradient id="g" x1="0" x2="1">
+          <stop offset="0%" stopColor="#7c3aed" />
+          <stop offset="100%" stopColor="#06b6d4" />
+        </linearGradient>
+      </defs>
+      <text x="36" y="40" textAnchor="middle" fontSize="12" fill="#e6eef8" fontWeight="600">{value}%</text>
+    </svg>
+  )
+}
+
+export default function PathCard({ path, highlight = false }) {
+  return (
+    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 ${highlight ? 'ring-2 ring-indigo-500/30' : 'border border-white/6'} bg-slate-900/60`}>
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <p className="text-xs uppercase tracking-[0.2em] text-slate-400">{path.title}</p>
+          <h3 className="mt-2 text-2xl font-semibold text-white">{path.salary}</h3>
+          <p className="mt-2 text-sm text-slate-300">{path.outlook} outlook • {path.growth} growth</p>
+        </div>
+        <div className="flex items-center gap-4">
+          <CircleProgress value={path.matchScore} />
+        </div>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-xl bg-slate-800/50 p-3">
+          <p className="text-xs text-slate-400">Education roadmap</p>
+          <p className="mt-2 text-sm text-slate-200">{path.roadmap.join(' → ')}</p>
+        </div>
+        <div className="rounded-xl bg-slate-800/50 p-3">
+          <p className="text-xs text-slate-400">Top skills</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {path.skills.map((s) => (
+              <span key={s} className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">{s}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <div className="text-sm text-slate-400">Recommended certs</div>
+        <div className="flex gap-2">
+          {path.recommendedCerts?.slice(0,2).map((c) => (
+            <span key={c} className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">{c}</span>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  )
+}
