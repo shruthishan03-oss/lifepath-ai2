@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { Award, Sparkles, Trophy, Zap } from 'lucide-react'
 import { BarChart, Bar, Cell, ResponsiveContainer, Tooltip, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Legend } from 'recharts'
 import { insightsSummary, skillGapData, futurePaths } from '../data/sampleData'
+import AISummaryCard from '../components/AISummaryCard'
+import AnimatedDots from '../components/AnimatedDots'
 import StepIndicator from '../components/StepIndicator'
 
 const skillRadarData = skillGapData.map((item) => ({ skill: item.skill, readiness: 100 - item.gap }))
@@ -13,9 +15,15 @@ const keyOutcomes = [
 ]
 
 export default function Insights() {
+  const bestPath = futurePaths.reduce((best, p) => (p.matchScore || 0) > (best.matchScore || 0) ? p : best, futurePaths[0])
   return (
     <div className="space-y-10">
       <StepIndicator currentStep={4} />
+      <AISummaryCard topPath={bestPath.title} matchScore={bestPath.matchScore} readiness={insightsSummary.readiness} />
+      <div className="mt-3 flex items-center gap-3 text-sm text-slate-400">
+        <AnimatedDots />
+        <span>Optimizing skill-to-career alignment and clarifying top recommendations…</span>
+      </div>
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="glass-card p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex-1">
@@ -100,8 +108,11 @@ export default function Insights() {
               <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Top pathway fit</p>
               <div className="mt-4 space-y-3 text-sm text-slate-300">
                 {futurePaths.slice(0, 3).map((path) => (
-                  <div key={path.title} className="rounded-3xl border border-white/10 bg-white/5 p-3">
-                    <p className="font-semibold text-white">{path.title}</p>
+                  <div key={path.title} className={`rounded-3xl border border-white/10 bg-white/5 p-3 ${path.title === bestPath.title ? 'ring-2 ring-indigo-500/40 shadow-md' : 'opacity-80'}`}>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="font-semibold text-white">{path.title}</p>
+                      {path.title === bestPath.title && <div className="text-xs text-brand-primary font-semibold">⭐ Best Match</div>}
+                    </div>
                     <p className="text-slate-400">Match {path.matchScore}% • {path.salary}</p>
                   </div>
                 ))}

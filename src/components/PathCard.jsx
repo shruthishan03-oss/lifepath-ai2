@@ -22,9 +22,9 @@ function CircleProgress({ value = 0 }) {
   )
 }
 
-export default function PathCard({ path, isBest = false, highlight = false }) {
+export default function PathCard({ path, isBest = false, highlight = false, dimmed = false }) {
   return (
-    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 ${highlight || isBest ? 'ring-2 ring-indigo-500/50 shadow-lg shadow-indigo-500/20' : 'border border-white/6'} ${isBest ? 'bg-slate-900/80 border-indigo-500/30' : 'bg-slate-900/60'} transition`}>
+    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 transition transform ${isBest ? 'scale-105 ring-2 ring-indigo-500/60 shadow-lg shadow-indigo-500/20 bg-slate-900/80 border-indigo-500/30' : 'bg-slate-900/60 border border-white/6'} ${dimmed ? 'opacity-60' : 'opacity-100'}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           {isBest && (

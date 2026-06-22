@@ -76,3 +76,17 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* small pulsing dot animation for micro-interactions */
+.dot-pulse {
+  display: inline-block;
+  animation: dotPulse 1s infinite cubic-bezier(.4,0,.2,1);
+}
+.dot-pulse.delay-75 { animation-delay: 0.12s }
+.dot-pulse.delay-150 { animation-delay: 0.24s }
+
+@keyframes dotPulse {
+  0% { transform: translateY(0) scale(1); opacity: 0.95 }
+  50% { transform: translateY(-4px) scale(1.12); opacity: 0.6 }
+  100% { transform: translateY(0) scale(1); opacity: 0.95 }
+}

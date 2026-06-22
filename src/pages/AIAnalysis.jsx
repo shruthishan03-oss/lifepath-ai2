@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Cpu, Sparkles, Activity, Zap } from 'lucide-react'
 import { futurePaths } from '../data/sampleData'
 import StepIndicator from '../components/StepIndicator'
+import AnimatedDots from '../components/AnimatedDots'
 
 const messages = [
   'Aligning student values with future pathways...',
@@ -82,6 +83,10 @@ export default function AIAnalysis({ profile }) {
               <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-300 transition-all" style={{ width: `${progress}%` }} />
             </div>
             <p className="mt-3 text-sm text-slate-400">Progress: {progress}%</p>
+            <div className="mt-2 flex items-center gap-3 text-sm text-slate-400">
+              <AnimatedDots />
+              <span>{status}</span>
+            </div>
           </div>
 
           <div className="rounded-[24px] bg-slate-950/75 p-6">

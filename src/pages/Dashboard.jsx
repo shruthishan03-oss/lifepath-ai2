@@ -6,6 +6,7 @@ import PathCard from '../components/PathCard'
 import StatCard from '../components/StatCard'
 import StepIndicator from '../components/StepIndicator'
 import AISummaryCard from '../components/AISummaryCard'
+import AnimatedDots from '../components/AnimatedDots'
 
 export default function Dashboard() {
   const [highlight, setHighlight] = useState(null)
@@ -24,6 +25,11 @@ export default function Dashboard() {
       <StepIndicator currentStep={3} />
 
       <AISummaryCard topPath={bestPath.title} matchScore={bestPath.matchScore} readiness={84} />
+
+      <div className="mt-3 flex items-center gap-3 text-sm text-slate-400">
+        <AnimatedDots />
+        <span>Analyzing academic profile and aligning top career matches…</span>
+      </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-8">
         <div className="flex items-start justify-between gap-6">
@@ -49,7 +55,7 @@ export default function Dashboard() {
         <div className="grid gap-6 lg:grid-cols-3">
           {futurePaths.map((path) => (
             <div key={path.title} onMouseEnter={() => setHighlight(path.title)} onMouseLeave={() => setHighlight(null)}>
-              <PathCard path={path} isBest={path.title === bestPath.title} highlight={highlight === path.title} />
+              <PathCard path={path} isBest={path.title === bestPath.title} dimmed={bestPath && path.title !== bestPath.title} highlight={highlight === path.title} />
             </div>
           ))}
         </div>
