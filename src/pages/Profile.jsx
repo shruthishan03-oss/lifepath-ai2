@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { defaultProfile } from '../data/sampleData'
+import StepIndicator from '../components/StepIndicator'
 
 export default function Profile({ profile, setProfile }) {
   const [form, setForm] = useState(profile || defaultProfile)
@@ -10,11 +11,13 @@ export default function Profile({ profile, setProfile }) {
 
   return (
     <div className="space-y-8">
+      <StepIndicator currentStep={1} />
       <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Student profile</p>
-        <h1 className="mt-2 text-3xl font-semibold text-white">Edit your student profile</h1>
+        <h1 className="mt-3 text-3xl font-bold text-white">Edit your student profile</h1>
+        <p className="mt-2 text-slate-400">Keep your information current for the most relevant pathway recommendations.</p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <label className="grid gap-2 text-sm text-slate-300">
             Name
             <input className="input-style" value={form.name} onChange={(e) => update('name', e.target.value)} />

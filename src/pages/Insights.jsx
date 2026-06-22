@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Award, Sparkles, Trophy, Zap } from 'lucide-react'
 import { BarChart, Bar, Cell, ResponsiveContainer, Tooltip, Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Legend } from 'recharts'
 import { insightsSummary, skillGapData, futurePaths } from '../data/sampleData'
+import StepIndicator from '../components/StepIndicator'
 
 const skillRadarData = skillGapData.map((item) => ({ skill: item.skill, readiness: 100 - item.gap }))
 
@@ -14,21 +15,23 @@ const keyOutcomes = [
 export default function Insights() {
   return (
     <div className="space-y-10">
+      <StepIndicator currentStep={4} />
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="glass-card p-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
+          <div className="flex-1">
             <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Deep insights</p>
-            <h1 className="mt-3 text-4xl font-semibold text-white">Skill intelligence for confident student decisions.</h1>
+            <h1 className="mt-3 text-4xl font-bold text-white">AI-powered skill intelligence for confident decisions</h1>
+            <p className="mt-2 text-slate-400">Comprehensive analysis including gap identification, readiness assessment, and actionable recommendations.</p>
           </div>
-          <div className="inline-flex items-center gap-2 rounded-3xl bg-brand-secondary/10 px-4 py-2 text-sm text-brand-secondary">
-            <Sparkles className="h-4 w-4" /> AI Suggestions
+          <div className="inline-flex items-center gap-2 rounded-3xl bg-brand-secondary/10 px-4 py-2 text-sm text-brand-secondary flex-shrink-0">
+            <Sparkles className="h-4 w-4" /> Precision Insights
           </div>
         </div>
       </motion.div>
 
       <div className="grid gap-6 xl:grid-cols-[0.8fr_1.2fr]">
         <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="glass-card p-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Skill Gap Analysis</p>
               <h2 className="mt-3 text-3xl font-semibold text-white">Readiness by core capability</h2>

@@ -22,40 +22,45 @@ function CircleProgress({ value = 0 }) {
   )
 }
 
-export default function PathCard({ path, highlight = false }) {
+export default function PathCard({ path, isBest = false, highlight = false }) {
   return (
-    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 ${highlight ? 'ring-2 ring-indigo-500/30' : 'border border-white/6'} bg-slate-900/60`}>
+    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 ${highlight || isBest ? 'ring-2 ring-indigo-500/50 shadow-lg shadow-indigo-500/20' : 'border border-white/6'} ${isBest ? 'bg-slate-900/80 border-indigo-500/30' : 'bg-slate-900/60'} transition`}>
       <div className="flex items-start justify-between gap-4">
-        <div>
+        <div className="flex-1 min-w-0">
+          {isBest && (
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand-primary/20 px-3 py-1 text-xs font-semibold text-brand-primary">
+              ⭐ Best Match
+            </div>
+          )}
           <p className="text-xs uppercase tracking-[0.2em] text-slate-400">{path.title}</p>
-          <h3 className="mt-2 text-2xl font-semibold text-white">{path.salary}</h3>
+          <h3 className="mt-2 text-2xl font-semibold text-white break-words">{path.salary}</h3>
           <p className="mt-2 text-sm text-slate-300">{path.outlook} outlook • {path.growth} growth</p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 flex-shrink-0">
           <CircleProgress value={path.matchScore} />
         </div>
       </div>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl bg-slate-800/50 p-3">
+        <div className="rounded-xl bg-slate-800/50 p-3 min-w-0">
           <p className="text-xs text-slate-400">Education roadmap</p>
-          <p className="mt-2 text-sm text-slate-200">{path.roadmap.join(' → ')}</p>
+          <p className="mt-2 text-sm text-slate-200 break-words">{path.roadmap.join(' → ')}</p>
         </div>
-        <div className="rounded-xl bg-slate-800/50 p-3">
+        <div className="rounded-xl bg-slate-800/50 p-3 min-w-0">
           <p className="text-xs text-slate-400">Top skills</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {path.skills.map((s) => (
-              <span key={s} className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">{s}</span>
+              <span key={s} className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200 break-words">{s}</span>
             ))}
           </div>
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-4">
+      <div className="mt-5 flex items-center justify-between gap-4 flex-wrap">
         <div className="text-sm text-slate-400">Recommended certs</div>
-        <div className="flex gap-2">
-          {path.recommendedCerts?.slice(0,2).map((c) => (
-            <span key={c} className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200">{c}</span>
+        <div className="flex gap-2 flex-wrap">
+          {path.recommendedCerts?.slice(0, 2).map((c) => (
+            <span key={c} className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-200 break-words">{c}</span>
           ))}
         </div>
       </div>

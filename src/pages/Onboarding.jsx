@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, ClipboardList, Layers, MapPin, Star, Wallet } from 'lucide-react'
+import StepIndicator from '../components/StepIndicator'
 
 const steps = [
   { title: 'About You', fields: ['name', 'grade', 'gpa'] },
@@ -32,13 +33,15 @@ export default function Onboarding({ profile, setProfile }) {
   }
 
   return (
-    <div className="grid gap-10 xl:grid-cols-[0.8fr_1.2fr]">
+    <div className="space-y-10">
+      <StepIndicator currentStep={1} />
+      <div className="grid gap-10 xl:grid-cols-[0.8fr_1.2fr]">
       <motion.div initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="glass-card p-8">
         <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Student onboarding</p>
-        <h1 className="mt-4 text-4xl font-semibold text-white">Build your profile with high-fidelity AI guidance.</h1>
-        <p className="mt-4 text-slate-300">Enter the details that unlock tailored pathways, college planning, and career simulation.</p>
+        <h1 className="mt-4 text-4xl font-bold text-white">Build your AI-powered student profile</h1>
+        <p className="mt-3 text-slate-300">Enter details that unlock tailored career pathways, college recommendations, and personalized projections.</p>
 
-        <div className="mt-10 space-y-6">
+        <div className="mt-10 space-y-4">
           {steps.map((step, index) => (
             <div key={step.title} className={`rounded-3xl border p-5 ${index === activeStep ? 'border-brand-primary/40 bg-white/5' : 'border-white/5 bg-slate-950/80'}`}>
               <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Step {index + 1}</p>
@@ -137,6 +140,7 @@ export default function Onboarding({ profile, setProfile }) {
           </div>
         </div>
       </motion.div>
+      </div>
     </div>
   )
 }

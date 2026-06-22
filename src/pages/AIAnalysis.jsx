@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Cpu, BarChart3, Sparkles, Activity } from 'lucide-react'
+import { Cpu, Sparkles, Activity, Zap } from 'lucide-react'
 import { futurePaths } from '../data/sampleData'
+import StepIndicator from '../components/StepIndicator'
 
 const messages = [
   'Aligning student values with future pathways...',
@@ -10,9 +11,17 @@ const messages = [
   'Generating premium AI insights for your journey...',
 ]
 
+const systemStatusMessages = [
+  { icon: Activity, text: 'Analyzing your academic profile…', color: 'text-cyan-400' },
+  { icon: Cpu, text: 'Comparing career trajectories…', color: 'text-indigo-400' },
+  { icon: Zap, text: 'Calculating skill alignment scores…', color: 'text-violet-400' },
+  { icon: Sparkles, text: 'Generating optimized pathways…', color: 'text-brand-secondary' },
+]
+
 export default function AIAnalysis({ profile }) {
   const [progress, setProgress] = useState(0)
   const [status, setStatus] = useState(messages[0])
+  const [systemStatus, setSystemStatus] = useState(systemStatusMessages[0])
 
   useEffect(() => {
     if (progress >= 100) return
@@ -28,6 +37,8 @@ export default function AIAnalysis({ profile }) {
   useEffect(() => {
     const index = Math.min(Math.floor(progress / 25), messages.length - 1)
     setStatus(messages[index])
+    const statusIndex = Math.floor(progress / 20) % systemStatusMessages.length
+    setSystemStatus(systemStatusMessages[statusIndex])
   }, [progress])
 
   const results = useMemo(
@@ -42,20 +53,23 @@ export default function AIAnalysis({ profile }) {
   const ranked = useMemo(() => futurePaths.slice().sort((a, b) => (b.matchScore || 0) - (a.matchScore || 0)), [])
 
   return (
-    <div className="grid gap-10 xl:grid-cols-[0.9fr_1.1fr]">
+    <div className="space-y-10">
+      <StepIndicator currentStep={2} />
+
+      <div className="grid gap-10 xl:grid-cols-[0.9fr_1.1fr]">
       <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }} className="glass-card p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-slate-400">AI analysis</p>
-            <h1 className="mt-3 text-4xl font-semibold text-white">Your future is being simulated</h1>
-            <p className="mt-4 text-slate-300">This premium analysis combines your profile with pathway forecasts, aptitude, and college opportunity mapping.</p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex-1">
+            <p className="text-sm uppercase tracking-[0.25em] text-slate-400">AI analysis engine</p>
+            <h1 className="mt-3 text-4xl font-bold text-white">Your career future is being analyzed</h1>
+            <p className="mt-3 text-slate-300">Advanced AI simulation combining your profile, market data, academic trajectory, and opportunity mapping to generate high-fidelity career pathways.</p>
           </div>
-          <div className="rounded-3xl bg-white/5 px-4 py-2 text-sm text-slate-200">{profile.grade}</div>
+          <div className="rounded-3xl bg-white/5 px-4 py-2 text-sm text-slate-200 flex-shrink-0">{profile.grade}</div>
         </div>
 
         <div className="mt-10 space-y-6">
           <div className="rounded-[24px] bg-slate-950/75 p-6">
-            <div className="flex items-center justify-between gap-3 text-slate-300">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm uppercase tracking-[0.25em]">Current status</p>
                 <p className="mt-2 text-lg text-white">{status}</p>
@@ -69,6 +83,23 @@ export default function AIAnalysis({ profile }) {
             </div>
             <p className="mt-3 text-sm text-slate-400">Progress: {progress}%</p>
           </div>
+
+          <div className="rounded-[24px] bg-slate-950/75 p-6">
+            <p className="text-sm uppercase tracking-[0.25em] text-slate-400 mb-4">Live system processes</p>
+            <div className="space-y-3">
+              {systemStatusMessages.map((msg, idx) => {
+                const Icon = msg.icon
+                const isActive = systemStatusMessages.indexOf(systemStatus) === idx
+                return (
+                  <div key={idx} className={`flex items-center gap-3 p-3 rounded-lg transition ${isActive ? 'bg-white/10' : 'opacity-40'}`}>
+                    <Icon className={`h-4 w-4 ${isActive ? msg.color : 'text-slate-600'}`} />
+                    <p className={`text-sm ${isActive ? 'text-white' : 'text-slate-500'}`}>{msg.text}</p>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
           <div className="grid gap-4 sm:grid-cols-3">
             {results.map((item) => (
               <div key={item.label} className="rounded-3xl border border-white/10 bg-slate-950/80 p-6">
@@ -128,6 +159,7 @@ export default function AIAnalysis({ profile }) {
           ))}
         </div>
       </motion.div>
+      </div>
     </div>
   )
 }
