@@ -49,7 +49,7 @@ export default function Settings({ profile, setProfile }) {
         <motion.div initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="glass-card p-8">
           <div className="flex items-center gap-4">
             <div className="rounded-3xl bg-brand-primary/10 p-3 text-brand-primary">
-              <ColorSwatch className="h-5 w-5" />
+              <LayoutGrid className="h-5 w-5" />
             </div>
             <div>
               <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Profile preferences</p>

@@ -17,6 +17,7 @@
 
   * {
     box-sizing: border-box;
+    min-width: 0;
   }
 
   html {
@@ -26,6 +27,7 @@
   body {
     margin: 0;
     min-height: 100vh;
+    overflow-x: hidden;
     background: radial-gradient(circle at 20% 10%, rgba(79, 70, 229, 0.24), transparent 20%), radial-gradient(circle at 80% 20%, rgba(6, 182, 212, 0.15), transparent 16%), #050816;
   }
 
@@ -44,7 +46,11 @@
 
 @layer utilities {
   .glass-card {
-    @apply rounded-[32px] border border-white/10 bg-white/5 shadow-soft backdrop-blur-xl;
+    @apply rounded-[32px] border border-white/10 bg-white/5 shadow-soft backdrop-blur-xl overflow-hidden min-w-0;
+  }
+
+  .glass-card * {
+    min-width: 0;
   }
 
   .soft-border {
