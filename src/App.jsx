@@ -9,6 +9,7 @@ import AIAnalysis from './pages/AIAnalysis'
 import Dashboard from './pages/Dashboard'
 import Timeline from './pages/Timeline'
 import Insights from './pages/Insights'
+import AcademicPortfolio from './pages/AcademicPortfolio'
 import Profile from './pages/Profile'
 import Settings from './pages/Settings'
 import { defaultProfile } from './data/sampleData'
@@ -39,6 +40,7 @@ function AppRoutes({ profile, setProfile }) {
         <Route path="/onboarding" element={<Onboarding profile={profile} setProfile={setProfile} />} />
         <Route path="/analysis" element={<AIAnalysis profile={profile} />} />
         <Route path="/dashboard" element={<Dashboard profile={profile} />} />
+        <Route path="/portfolio" element={<AcademicPortfolio profile={profile} />} />
         <Route path="/profile" element={<Profile profile={profile} setProfile={setProfile} />} />
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/insights" element={<Insights />} />

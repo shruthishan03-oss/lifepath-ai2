@@ -42,6 +42,9 @@ export const futurePaths = [
     strengths: ['Visual Design', 'User Empathy', 'Prototyping'],
     weaknesses: ['Advanced Algorithms'],
     recommendedCerts: ['UX Design Fundamentals', 'Figma Professional'],
+    pros: ['High salary potential', 'Strong design demand', 'Remote work flexibility'],
+    cons: ['Competitive hiring market', 'Requires design proof-of-work', 'Needs user research depth'],
+    fitReason: 'Your creativity and visual problem-solving skills indicate strong potential in user experience design.',
   },
   {
     title: 'Product Manager',
@@ -64,6 +67,9 @@ export const futurePaths = [
     strengths: ['Product Thinking', 'Communication'],
     weaknesses: ['Advanced Coding'],
     recommendedCerts: ['Product Strategy Bootcamp', 'Data Analytics Bootcamp'],
+    pros: ['Broad career flexibility', 'Strong leadership track', 'High strategic visibility'],
+    cons: ['Requires stakeholder coordination', 'Rapidly changing market priorities', 'Needs data fluency'],
+    fitReason: 'Leadership experience and communication strengths support product management responsibilities.',
   },
   {
     title: 'Software Engineer',
@@ -86,6 +92,9 @@ export const futurePaths = [
     strengths: ['Coding Fundamentals', 'Problem Solving'],
     weaknesses: ['Public Speaking'],
     recommendedCerts: ['Data Structures & Algorithms', 'System Design Primer'],
+    pros: ['Highest technical salary growth', 'Strong demand in AI and cloud', 'Clear technical career ladder'],
+    cons: ['Competitive hiring market', 'Requires continuous technical study', 'Intense interview preparation'],
+    fitReason: 'Your strong analytical skills, high STEM performance, and technical certifications align closely with software engineering success patterns.',
   },
 ];
 
@@ -93,6 +102,32 @@ export const statsCards = [
   { label: 'Simulation Scenarios', value: '9,800+' },
   { label: 'Student Journeys Modeled', value: '3.2M' },
   { label: 'Decision Confidence Lift', value: '78%' },
+];
+
+export const portfolioDocuments = [
+  { id: 'transcript', type: 'High School Transcript', fileName: 'Transcript.pdf', uploaded: 'June 2026', status: 'Academic Record ✓', category: 'Transcript' },
+  { id: 'sat', type: 'SAT / ACT Scores', fileName: 'SAT_Scores.pdf', uploaded: 'June 2026', status: 'Verified Scores ✓', category: 'Scores' },
+  { id: 'ap', type: 'AP Exam Scores', fileName: 'AP_Exam_Report.pdf', uploaded: 'May 2026', status: 'Advanced Credit ✓', category: 'AP Scores' },
+  { id: 'cert', type: 'Certifications', fileName: 'Certifications.pdf', uploaded: 'April 2026', status: 'Technical Initiative ✓', category: 'Certifications' },
+  { id: 'resume', type: 'Resume', fileName: 'Resume.pdf', uploaded: 'March 2026', status: 'Profile Ready ✓', category: 'Resume' },
+  { id: 'volunteer', type: 'Volunteer Hours Documentation', fileName: 'Volunteer_Hours.pdf', uploaded: 'February 2026', status: 'Community Impact ✓', category: 'Volunteer' },
+  { id: 'awards', type: 'Awards & Achievements', fileName: 'Awards.pdf', uploaded: 'April 2026', status: 'Recognition Verified ✓', category: 'Awards' },
+  { id: 'letters', type: 'Letters of Recommendation', fileName: 'Recommendations.pdf', uploaded: 'June 2026', status: 'Endorsed ✓', category: 'Letters' },
+];
+
+export const documentAnalysis = [
+  {
+    title: 'Transcript Analysis',
+    insights: ['Strong STEM performance', 'High mathematics proficiency', 'Consistent academic improvement'],
+  },
+  {
+    title: 'Certification Analysis',
+    insights: ['Demonstrates technical initiative', 'Supports software engineering pathway', 'Reinforces product strategy readiness'],
+  },
+  {
+    title: 'Extracurricular Analysis',
+    insights: ['Strong leadership indicators', 'High collaboration potential', 'Community engagement adds credibility'],
+  },
 ];
 
 export const testimonials = [
@@ -109,11 +144,11 @@ export const testimonials = [
 ];
 
 export const timelineEvents = [
-  { year: '2026', title: 'High School Graduation', description: 'Finish AP projects, choose a major focus, and align college applications.' },
-  { year: '2027', title: 'College Entry', description: 'Begin major classes, join research labs, and start mentorship circles.' },
-  { year: '2029', title: 'Internship Season', description: 'Secure summer internship, build portfolio assets, and strengthen networks.' },
-  { year: '2031', title: 'First Job', description: 'Launch your career in design, product, or engineering with real-world impact.' },
-  { year: '2035', title: 'Senior Position', description: 'Move into leadership with a clear roadmap and measurable growth results.' },
+  { year: '2026', title: 'High School Graduation', description: 'Finish AP projects, choose a major focus, and align college applications.', achievement: 'AP Computer Science Passed' },
+  { year: '2027', title: 'College Entry', description: 'Begin major classes, join research labs, and start mentorship circles.', achievement: 'Google UX Certificate Earned' },
+  { year: '2029', title: 'Internship Season', description: 'Secure summer internship, build portfolio assets, and strengthen networks.', achievement: 'Summer Internship Completed' },
+  { year: '2031', title: 'First Job', description: 'Launch your career in design, product, or engineering with real-world impact.', achievement: 'Bachelor\'s Degree Completed' },
+  { year: '2035', title: 'Senior Position', description: 'Move into leadership with a clear roadmap and measurable growth results.', achievement: 'Leadership Role Secured' },
 ];
 
 export const skillGapData = [
@@ -130,4 +165,17 @@ export const insightsSummary = {
   scholarships: ['Future Leaders Grant', 'Women in Tech Award', 'Creative Scholars Program'],
   internships: ['Design Studio Internship', 'Startup PM Fellowship', 'AI Research Assistant'],
   suggestions: ['Build a portfolio project for product discovery', 'Join a student accelerator program', 'Run three customer interviews before summer'],
+  credentialImpact: [
+    { label: 'Transcript', value: 18 },
+    { label: 'AP Scores', value: 12 },
+    { label: 'Certifications', value: 15 },
+    { label: 'Leadership Activities', value: 10 },
+  ],
+  readinessFactors: [
+    { label: 'Academic Strength', current: 84, target: 92 },
+    { label: 'Technical Skills', current: 78, target: 92 },
+    { label: 'Leadership', current: 72, target: 88 },
+    { label: 'Experience', current: 66, target: 82 },
+    { label: 'Certifications', current: 70, target: 86 },
+  ],
 };

@@ -9,6 +9,7 @@ const links = [
   { label: 'Dashboard', path: '/dashboard' },
   { label: 'Timeline', path: '/timeline' },
   { label: 'Insights', path: '/insights' },
+  { label: 'Academic Portfolio', path: '/portfolio' },
   { label: 'Settings', path: '/settings' },
 ]
 

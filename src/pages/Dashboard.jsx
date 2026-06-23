@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Award } from 'lucide-react'
-import { futurePaths, statsCards } from '../data/sampleData'
+import { futurePaths, statsCards, insightsSummary, portfolioDocuments } from '../data/sampleData'
 import PathCard from '../components/PathCard'
 import StatCard from '../components/StatCard'
 import StepIndicator from '../components/StepIndicator'
@@ -19,6 +19,9 @@ export default function Dashboard() {
   }, [])
 
   const bestPath = useMemo(() => futurePaths.reduce((best, p) => (p.matchScore || 0) > (best.matchScore || 0) ? p : best), [])
+  const documentCount = portfolioDocuments.length
+  const topImpact = insightsSummary.credentialImpact[0]
+  const categories = Array.from(new Set(portfolioDocuments.map((doc) => doc.category)))
 
   return (
     <div className="space-y-10">
@@ -32,16 +35,49 @@ export default function Dashboard() {
       </div>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass-card p-8">
-        <div className="flex items-start justify-between gap-6">
+        <div className="grid gap-6 lg:grid-cols-[1.4fr_0.9fr]">
           <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Future path dashboard</p>
-            <h1 className="mt-3 text-4xl font-semibold text-white">Compare high-impact career journeys side-by-side</h1>
-            <p className="mt-2 text-slate-400">Detailed match scores, salary projections, demand forecasts, and education roadmaps for each pathway.</p>
+            <p className="text-sm uppercase tracking-[0.25em] text-slate-400">Recommendation confidence</p>
+            <h2 className="mt-3 text-4xl font-semibold text-white">How credentials influence AI career recommendations</h2>
+            <p className="mt-2 text-slate-400">Explore the document impact factors that make the recommendation feel explainable and trustworthy.</p>
           </div>
-          <div className="flex items-center gap-4">
-            <StatCard title="Model Confidence" value={`${avgMatch}%`} subtitle="AI pathway matching" />
-            <StatCard title="Average Salary" value={avgSalary} subtitle="Projected 5-year avg" />
-            <div className="rounded-3xl bg-brand-secondary/10 px-4 py-2 text-sm text-brand-secondary inline-flex items-center gap-2">Premium analytics</div>
+          <div className="rounded-3xl bg-white/5 p-4 text-sm text-slate-300">
+            <div className="font-semibold text-white">Best match: {bestPath.title}</div>
+            <p className="mt-2">AI justification is built from academic performance, certifications, and leadership evidence.</p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {insightsSummary.credentialImpact.map((item) => (
+            <div key={item.label} className="rounded-3xl border border-white/10 bg-slate-950/80 p-4">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-sm uppercase tracking-[0.2em] text-slate-400">{item.label}</p>
+                <p className="text-lg font-semibold text-white">+{item.value}%</p>
+              </div>
+              <div className="mt-4 h-3 rounded-full bg-white/10">
+                <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" style={{ width: `${item.value * 1.5}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 rounded-[32px] border border-white/10 bg-slate-950/80 p-6">
+          <p className="text-sm uppercase tracking-[0.2em] text-slate-400">Application readiness tracker</p>
+          <div className="mt-6 space-y-4">
+            {insightsSummary.readinessFactors.map((item) => (
+              <div key={item.label} className="rounded-3xl bg-slate-900/70 p-4">
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-sm text-slate-300">{item.label}</p>
+                    <p className="mt-1 text-xs text-slate-500">Target {item.target}%</p>
+                  </div>
+                  <p className="text-sm font-semibold text-white">{item.current}%</p>
+                </div>
+                <div className="mt-4 h-2 rounded-full bg-white/10">
+                  <div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500" style={{ width: `${item.current}%` }} />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </motion.div>
@@ -55,7 +91,12 @@ export default function Dashboard() {
         <div className="grid gap-6 lg:grid-cols-3">
           {futurePaths.map((path) => (
             <div key={path.title} onMouseEnter={() => setHighlight(path.title)} onMouseLeave={() => setHighlight(null)}>
-              <PathCard path={path} isBest={path.title === bestPath.title} dimmed={bestPath && path.title !== bestPath.title} highlight={highlight === path.title} />
+              <PathCard
+                path={path}
+                isBest={path.title === bestPath.title}
+                dimmed={bestPath && path.title !== bestPath.title}
+                highlight={highlight === path.title}
+              />
             </div>
           ))}
         </div>

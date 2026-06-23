@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 
 function CircleProgress({ value = 0 }) {
@@ -23,8 +24,10 @@ function CircleProgress({ value = 0 }) {
 }
 
 export default function PathCard({ path, isBest = false, highlight = false, dimmed = false }) {
+  const [expanded, setExpanded] = useState(false)
+
   return (
-    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 transition transform ${isBest ? 'scale-105 ring-2 ring-indigo-500/60 shadow-lg shadow-indigo-500/20 bg-slate-900/80 border-indigo-500/30' : 'bg-slate-900/60 border border-white/6'} ${dimmed ? 'opacity-60' : 'opacity-100'}`}>
+    <motion.div whileHover={{ y: -6 }} className={`rounded-[20px] p-6 transition transform ${isBest ? 'scale-105 ring-2 ring-indigo-500/60 shadow-lg shadow-indigo-500/20 bg-slate-900/80 border-indigo-500/30' : 'bg-slate-900/60 border border-white/6'} ${dimmed ? 'opacity-70' : 'opacity-100'}`}>
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1 min-w-0">
           {isBest && (
@@ -54,6 +57,49 @@ export default function PathCard({ path, isBest = false, highlight = false, dimm
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="mt-5 rounded-3xl border border-white/10 bg-slate-950/70 p-4">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-slate-400">Why this path fits you</p>
+            <p className="mt-2 text-sm text-slate-200">{path.fitReason}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setExpanded(!expanded)}
+            className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200 transition hover:bg-white/10"
+          >
+            {expanded ? 'Hide details' : 'View pros & cons'}
+          </button>
+        </div>
+
+        {expanded && (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-emerald-500/10 bg-emerald-500/5 p-4">
+              <p className="text-xs uppercase tracking-[0.2em] text-emerald-300">Pros</p>
+              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+                {path.pros?.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl border border-rose-500/10 bg-rose-500/5 p-4">
+              <p className="text-xs uppercase tracking-[0.2em] text-rose-300">Cons</p>
+              <ul className="mt-3 space-y-2 text-sm text-slate-200">
+                {path.cons?.map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="mt-1 inline-flex h-2.5 w-2.5 rounded-full bg-rose-300" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="mt-5 flex items-center justify-between gap-4 flex-wrap">
